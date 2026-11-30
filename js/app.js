@@ -535,7 +535,6 @@ function resetForm() {
   $('manual-lng').value = '';
   $('f-title').value = '';
   $('f-memo').value = '';
-  $('f-route').value = '';
   $('time-field').hidden = true;
   $('time-edit').textContent = '変更';
   $('tag-add-row').hidden = true;
@@ -578,7 +577,6 @@ async function openEdit(id) {
   setRecordTime(new Date(s.createdAt));
   $('f-title').value = s.title || '';
   $('f-memo').value = s.memo || '';
-  $('f-route').value = s.route || '';
   rec.tags = new Set(s.tags || []);
   for (const t of rec.tags) if (!allTags.includes(t)) allTags.push(t);
   for (const pid of s.photoIds || []) {
@@ -623,7 +621,6 @@ async function saveRecord() {
       lat: loc.lat, lng: loc.lng, accuracy: loc.accuracy, locationSource: loc.source,
       title: $('f-title').value.trim(),
       memo: $('f-memo').value.trim(),
-      route: $('f-route').value.trim(),
       tags: tagsInOrder,
       heading: rec.heading,
       headingSource: rec.headingSource,
@@ -951,8 +948,6 @@ async function openDetail(id) {
 
   $('detail-memo').textContent = s.memo || '';
   $('detail-memo-card').hidden = !s.memo;
-  $('detail-route').textContent = s.route || '';
-  $('detail-route-card').hidden = !s.route;
 
   startSim(s);
 
